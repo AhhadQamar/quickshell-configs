@@ -1,3 +1,4 @@
 config/WalColors.qml
 .direnv/
-result
+result/
+.envrc
