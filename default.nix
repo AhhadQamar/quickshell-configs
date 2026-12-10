@@ -70,15 +70,15 @@ in {
     # After linkGeneration, not just writeBoundary: before it, the mkdir would
     # make ~/.config/quickshell a real folder and, with liveReload on,
     # home-manager could not replace it with its link.
-    home.activation.linkWalColorsQml = lib.hm.dag.entryAfter ["linkGeneration"] ''
-      mkdir -p "$HOME/.cache/wal"
+    home.activation.linkMatugenColorsQml = lib.hm.dag.entryAfter ["linkGeneration"] ''
+      mkdir -p "$HOME/.cache/matugen"
       # Seed with real QML, not an empty file: Quickshell fails to load an
-      # empty WalColors.qml before the first `wal -i`.
-      if [ ! -s "$HOME/.cache/wal/colors.qml" ]; then
+      # empty MatugenColors.qml before the first `matugen image`.
+      if [ ! -s "$HOME/.cache/matugen/MatugenColors.qml" ]; then
         ${pkgs.coreutils}/bin/install -m 644 \
-          ${./WalColors.fallback.qml} "$HOME/.cache/wal/colors.qml"
+          ${./MatugenColors.fallback.qml} "$HOME/.cache/matugen/MatugenColors.qml"
       fi
-      ln -sfn "$HOME/.cache/wal/colors.qml" "$HOME/.config/quickshell/WalColors.qml"
+      ln -sfn "$HOME/.cache/matugen/MatugenColors.qml" "$HOME/.config/quickshell/MatugenColors.qml"
     '';
   };
 }

@@ -64,7 +64,6 @@ PanelWindow {
     readonly property int tickCount: Math.ceil(width / tickGap / 10) * 10 + 20
     readonly property int slotHalf: Math.min(9, Math.ceil(width * 0.52 / farPx) + 1)
 
-
     // Opens on the monitor that has focus (set in open()).
     property var targetScreen: Focus.screen
 
@@ -200,7 +199,7 @@ PanelWindow {
         applyingPath = entry.path;
         // The path is passed as an argument ($1), never pasted into the script,
         // so odd characters in a file name can't break the command.
-        Quickshell.execDetached(["bash", "-c", "wal -i \"$1\" -n; luciole-palette; ln -sf \"$1\" \"$2/.current_wallpaper\"; awww img \"$1\" --transition-type simple --transition-fps 30; hyprctl reload", "_", entry.path, wallpaperDir]);
+        Quickshell.execDetached(["bash", "-c", "wal -i \"$1\" -n; matugen image \"$1\" -m dark --source-color-index 0; luciole-palette; ln -sf \"$1\" \"$2/.current_wallpaper\"; awww img \"$1\" --transition-type simple --transition-fps 30; hyprctl reload", "_", entry.path, wallpaperDir]);
         currentPath = entry.path; // move the "current" check straight away
         appliedTimer.restart();
         if (closeOnApply)
@@ -617,9 +616,7 @@ PanelWindow {
                 transformOrigin: Item.Top
                 rotation: a * 180 / Math.PI
                 color: switcher.spectral(Colors.foreground, x, major ? 0.8 : (mid ? 0.52 : 0.3))
-                opacity: switcher.clamp((stage.cx - Math.abs(x - stage.cx)) / 230, 0, 1)
-                         * switcher.clamp((stage.height - y) / 82, 0, 1)
-                         * switcher.clamp(switcher.reveal * 2 - Math.abs(x - stage.cx) / stage.cx * 0.9, 0, 1)
+                opacity: switcher.clamp((stage.cx - Math.abs(x - stage.cx)) / 230, 0, 1) * switcher.clamp((stage.height - y) / 82, 0, 1) * switcher.clamp(switcher.reveal * 2 - Math.abs(x - stage.cx) / stage.cx * 0.9, 0, 1)
             }
         }
 
@@ -937,9 +934,7 @@ PanelWindow {
                             antialiasing: true
                             color: "transparent"
                             border.width: slot.c > 0.45 ? 1.5 : 1
-                            border.color: slot.c > 0.45
-                                          ? switcher.spectral(Colors.accent, slot.px, 0.45 + 0.43 * slot.c)
-                                          : switcher.spectral(Colors.foreground, slot.px, 0.26)
+                            border.color: slot.c > 0.45 ? switcher.spectral(Colors.accent, slot.px, 0.45 + 0.43 * slot.c) : switcher.spectral(Colors.foreground, slot.px, 0.26)
                         }
 
                         // Inner hairline, where light would catch the rim.
@@ -1056,13 +1051,7 @@ PanelWindow {
                         id: nameText
                         width: parent.width
                         elide: Text.ElideMiddle
-                        text: switcher.display
-                              ? switcher.nameOf(switcher.display)
-                              : (!switcher.scanned
-                                 ? "Scanning…"
-                                 : (switcher.wallpapers.length === 0
-                                    ? "No wallpapers in " + switcher.wallpaperDir.replace(Config.home, "~")
-                                    : "No matches"))
+                        text: switcher.display ? switcher.nameOf(switcher.display) : (!switcher.scanned ? "Scanning…" : (switcher.wallpapers.length === 0 ? "No wallpapers in " + switcher.wallpaperDir.replace(Config.home, "~") : "No matches"))
                         color: switcher.display ? Colors.foreground : Colors.muted
                         font.pixelSize: 22
                         font.bold: true
