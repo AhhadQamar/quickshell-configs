@@ -14,7 +14,7 @@
 //        scroll wheel turns the dial, the two quiet buttons beside the name
 //        pick a random one and rescan the folder
 //
-// Applying runs `wal -i` (which regenerates your whole colour palette, so the
+// Applying runs `matugen image` (which regenerates your whole colour palette, so the
 // bar, borders and everything else follow) and sets the image with awww. The
 // applied wallpaper's frame lights up, a ring leaves it and a glint crosses it.
 //
@@ -199,7 +199,7 @@ PanelWindow {
         applyingPath = entry.path;
         // The path is passed as an argument ($1), never pasted into the script,
         // so odd characters in a file name can't break the command.
-        Quickshell.execDetached(["bash", "-c", "wal -i \"$1\" -n; matugen image \"$1\" -m dark --source-color-index 0; luciole-palette; ln -sf \"$1\" \"$2/.current_wallpaper\"; awww img \"$1\" --transition-type simple --transition-fps 30; hyprctl reload", "_", entry.path, wallpaperDir]);
+        Quickshell.execDetached(["bash", "-c", "matugen image \"$1\" -m dark --source-color-index 0; luciole-palette; ln -sf \"$1\" \"$2/.current_wallpaper\"; awww img \"$1\" --transition-type simple --transition-fps 30", "_", entry.path, wallpaperDir]);
         currentPath = entry.path; // move the "current" check straight away
         appliedTimer.restart();
         if (closeOnApply)
@@ -414,7 +414,7 @@ PanelWindow {
     // ---- Scan + thumbnails ----------------------------------------------
     // Runs once. For each image it makes a small thumbnail (only if one isn't
     // cached yet) and prints "fullpath|thumbpath". The last line it prints is
-    // pywal's own record of the current wallpaper, so the "current" check
+    // the target of the .current_wallpaper link, so the "current" check
     // survives restarts. $1 and $2 are the two folders, passed in below.
     Process {
         id: scanner
@@ -433,7 +433,7 @@ PanelWindow {
                 if [ ! -s "$thumb" ]; then thumb="$full"; fi
                 echo "$full|$thumb"
             done | sort
-            cat "$HOME/.cache/wal/wal" 2>/dev/null || true
+            readlink "$1/.current_wallpaper" 2>/dev/null || true
         `, "bash", switcher.wallpaperDir, switcher.thumbCacheDir]
 
         stdout: StdioCollector {
@@ -451,7 +451,7 @@ PanelWindow {
                             "thumb": parts[1]
                         });
                     } else {
-                        // the one line without "|" is pywal's current wallpaper
+                        // the one line without "|" is the current wallpaper
                         current = line.trim();
                     }
                 }

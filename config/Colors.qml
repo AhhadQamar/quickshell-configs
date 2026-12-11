@@ -11,7 +11,7 @@ QtObject {
 
     // ---- Hue ramp ---------------------------------------------------
     // Seven hues for the rainbow ramps and charts: red, green, yellow, blue,
-    // magenta, cyan, plus a neutral. The names are kept from the pywal days
+    // magenta, cyan, plus a neutral. The names are kept from before matugen
     // so no other file needs to change.
     readonly property color color1: raw.red
     readonly property color color2: raw.green
